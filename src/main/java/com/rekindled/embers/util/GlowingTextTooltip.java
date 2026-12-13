@@ -59,7 +59,10 @@ public class GlowingTextTooltip implements TooltipComponent {
 		public void renderText(Font font, int mouseX, int mouseY, Matrix4f matrix, MultiBufferSource.BufferSource bufferSource) {
 			int normalWidth = font.width(tooltip.normalText);
 			font.drawInBatch(tooltip.normalText.getVisualOrderText(), (float)mouseX, (float)mouseY, textColor(tooltip.normalText, 0xFFFFFF), true, matrix, bufferSource, Font.DisplayMode.NORMAL, 0, LightTexture.FULL_BRIGHT);
-			font.drawInBatch(tooltip.glowingText.getVisualOrderText(), (float)(mouseX + normalWidth), (float)mouseY, textColor(tooltip.glowingText, DEFAULT_GLOWING_TEXT_COLOR), true, matrix, bufferSource, Font.DisplayMode.NORMAL, 0, LightTexture.FULL_BRIGHT);
+			//at default intensity the glowing text is only drawn by the aura pass in renderImage
+			if (tooltip.intensity >= -1.0f) {
+				font.drawInBatch(tooltip.glowingText.getVisualOrderText(), (float)(mouseX + normalWidth), (float)mouseY, textColor(tooltip.glowingText, DEFAULT_GLOWING_TEXT_COLOR), true, matrix, bufferSource, Font.DisplayMode.NORMAL, 0, LightTexture.FULL_BRIGHT);
+			}
 		}
 
 		@Override
