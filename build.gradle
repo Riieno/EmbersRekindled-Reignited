@@ -52,11 +52,12 @@ repositories {
         name = 'Modrinth'
         url = 'https://api.modrinth.com/maven'
     }
-}
+    maven {
+        url = "https://maven.ryanhcode.dev/releases"
+        name = "RyanHCode Maven"
+    }
 
-def referenceLibs = fileTree('E:/create-thrusters/libs') {
-    include '*.jar'
-    exclude 'sable-neoforge-1.21.1-1.2.2.jar'
+    maven { url = "https://maven.ithundxr.dev/snapshots" }
 }
 
 neoForge {
@@ -96,12 +97,16 @@ neoForge {
 }
 
 dependencies {
-    compileOnly referenceLibs
     compileOnly "maven.modrinth:sable:2.0.3+mc1.21.1"
     compileOnly "dev.engine-room.flywheel:flywheel-neoforge-api-${minecraft_version}:1.0.6"
     compileOnly "mezz.jei:jei-1.21.1-neoforge-api:${jei_version}"
     compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
     compileOnly "maven.modrinth:jade:${jade_version}"
+    compileOnly "dev.ryanhcode.sable:sable-neoforge-${minecraft_version}:${sable_version}"
+    compileOnly "com.simibubi.create:create-${minecraft_version}:${create_version}:slim"
+    compileOnly "net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${minecraft_version}"
+    compileOnly "dev.simulated_team.simulated:simulated-neoforge-1.21.1:${aeronautics_version}"
+    compileOnly "com.tterrag.registrate:Registrate:${registrate_version}"
 }
 
 def replaceProperties = [
