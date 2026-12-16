@@ -508,7 +508,7 @@ public class EmbersRenderTypes extends RenderType {
 	//render type used for the crystal cell
 	public static final RenderType CRYSTAL = create(
 			Embers.MODID + ":crystal_render_type",
-			DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS, 256, true, false,
+			DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS, 256, false, false,
 			RenderType.CompositeState.builder()
 			.setShaderState(ADDITIVE_SHADER)
 			.setTextureState(new RenderStateShard.TextureStateShard(ResourceLocation.parse(Embers.MODID + ":textures/block/crystal_material.png"), false, false))
@@ -520,7 +520,7 @@ public class EmbersRenderTypes extends RenderType {
 			.createCompositeState(false));
 	public static final RenderType CRYSTAL_FALLBACK = create(
 			Embers.MODID + ":crystal_render_type",
-			DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS, 256, true, false,
+			DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS, 256, false, false,
 			RenderType.CompositeState.builder()
 			.setShaderState(PTC_SHADER)
 			.setTextureState(new RenderStateShard.TextureStateShard(ResourceLocation.parse(Embers.MODID + ":textures/block/crystal_material.png"), false, false))
